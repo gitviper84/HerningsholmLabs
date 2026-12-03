@@ -1,0 +1,9 @@
+services:
+  web:
+    image: httpd:2.4
+    ports:
+      - "8092:81"
+    volumes:
+      - ./site:/usr/local/apache2/htdocs:ro
+    security_opt:
+      - no-new-privileges:true

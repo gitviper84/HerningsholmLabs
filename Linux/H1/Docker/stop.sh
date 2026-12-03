@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+case "${1:-}" in
+  rettigheder) folder=01_apache_rettigheder ;;
+  porte) folder=02_port ;;
+  konfiguration) folder=03_konfiguration ;;
+  *) printf 'Brug: bash stop.sh {rettigheder|porte|konfiguration}\n' >&2; exit 2 ;;
+esac
+docker compose -p "h1_${folder}" -f "labs/$folder/compose.yaml" stop
