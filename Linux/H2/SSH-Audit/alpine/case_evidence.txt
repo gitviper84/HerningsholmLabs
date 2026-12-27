@@ -1,0 +1,8 @@
+Nordfjord Services - reconstructed incident evidence (fictional)
+This file is intentionally readable by the lab student.
+Asset SSH-A: Alpine branch 3.24, historical OpenSSH package snapshot below the vendor fixed revision.
+Asset SSH-B: Alpine branch 3.24, vendor-supported fixed package.
+Asset SSH-C: Debian, distribution package using glibc/PAM.
+Historical finding: an unexpected password-based authentication event on SSH-A was recorded by incident responders.
+The exact authentication attempt is not included. Compare package provenance, exposure, authentication policy, and evidence.
+This running training container is IR-RETEST, a patched key-only target. It is not the historical affected server.

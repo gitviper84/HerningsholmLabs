@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "case_date": "2026-11-06",
+  "cases": {
+    "A": {
+      "asset": "edge-a",
+      "os": "Alpine Linux 3.24",
+      "libc": "musl",
+      "package_version": "10.3_p1-r1",
+      "pam": "not in use",
+      "effective_password_authentication": "yes",
+      "root_password_login": "prohibited",
+      "account_inventory": "Key-only service account recorded; another account uses a password hash. No real accounts or hashes included.",
+      "exposure": "Fictional support network with supplier access",
+      "business_impact": "Remote access gateway for internal support",
+      "historic_log": "Synthetic 2026-11-06: successful password authentication reported for the key-only service account; source and session attribution not verified."
+    },
+    "B": {
+      "asset": "edge-b",
+      "os": "Alpine Linux 3.24",
+      "libc": "musl",
+      "package_version": "10.3_p1-r2",
+      "pam": "not in use",
+      "effective_password_authentication": "yes",
+      "root_password_login": "prohibited",
+      "account_inventory": "Key-only account and a separate password-enabled account recorded. No real accounts or hashes included.",
+      "exposure": "Fictional restricted administrator network",
+      "business_impact": "Internal maintenance gateway",
+      "historic_log": "Synthetic 2026-11-06: successful public-key session for maintenance account."
+    },
+    "C": {
+      "asset": "edge-c",
+      "os": "Alpine Linux 3.24",
+      "libc": "musl",
+      "package_version": "10.3_p1-r1",
+      "pam": "not in use",
+      "effective_password_authentication": "no",
+      "root_password_login": "prohibited",
+      "account_inventory": "Key-only accounts recorded; no real accounts or hashes included.",
+      "exposure": "Fictional restricted administrator network",
+      "business_impact": "Internal archive gateway",
+      "historic_log": "Synthetic 2026-11-06: password authentication not offered."
+    }
+  }
+}

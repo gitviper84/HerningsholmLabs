@@ -1,0 +1,23 @@
+name: h2-ssh-audit
+services:
+  audit:
+    build: .
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:2201:2222"
+      - "127.0.0.1:2202:2223"
+      - "127.0.0.1:2203:2224"
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "python", "/app/main.py", "--health"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+networks:
+  lab:
+    driver: bridge

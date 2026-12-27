@@ -1,0 +1,81 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        LAB_PROFILE: "${LAB_PROFILE:-baseline}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [lab]
+    pids_limit: 64
+    mem_limit: 64m
+  database:
+    build:
+      context: .
+      target: database
+    environment:
+      POSTGRES_USER: labadmin
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+      LAB_PROFILE: "${LAB_PROFILE:-baseline}"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /var/lib/postgresql/data:mode=0700,uid=70,gid=70
+      - /var/run/postgresql:mode=0775,uid=70,gid=70
+      - /tmp:mode=1777
+    volumes:
+      - type: bind
+        source: ./.lab_state/admin_password
+        target: /run/secrets/admin_password
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.lab_state/student_password
+        target: /run/secrets/student_password
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [lab]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U labadmin -d lab -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    pids_limit: 128
+    mem_limit: 256m
+  analyst:
+    build:
+      context: .
+      target: analyst
+      args:
+        LAB_UID: "${LAB_UID:-1000}"
+        LAB_GID: "${LAB_GID:-1000}"
+    profiles: [tools]
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:mode=1777
+    environment:
+      PGPASSFILE: /keys/pgpass
+      HOME: /tmp
+    volumes:
+      - type: bind
+        source: ./.lab_state/pgpass
+        target: /keys/pgpass
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [lab]
+    pids_limit: 64
+    mem_limit: 128m
+networks:
+  lab:
+    internal: true
