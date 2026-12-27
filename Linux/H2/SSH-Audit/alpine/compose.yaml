@@ -1,0 +1,57 @@
+services:
+  target:
+    build:
+      context: .
+      target: target
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, SYS_CHROOT, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /run/sshd:mode=0755
+      - /tmp:mode=1777
+      - /home/student:uid=10001,gid=10001,mode=0700
+    volumes:
+      - type: bind
+        source: ./.lab_state/student.pub
+        target: /run/student.pub
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [lab]
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /run/sshd/ssh_host_ed25519_key && /usr/sbin/sshd -t -f /etc/ssh/sshd_config"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    pids_limit: 64
+    mem_limit: 128m
+  analyst:
+    build:
+      context: .
+      target: analyst
+      args:
+        LAB_UID: "${LAB_UID:-1000}"
+        LAB_GID: "${LAB_GID:-1000}"
+    profiles: [tools]
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:mode=1777
+    environment:
+      HOME: /tmp
+    volumes:
+      - type: bind
+        source: ./.lab_state/student
+        target: /keys/student
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [lab]
+    pids_limit: 64
+    mem_limit: 128m
+networks:
+  lab:
+    internal: true

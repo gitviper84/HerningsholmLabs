@@ -1,0 +1,20 @@
+Port 2222
+ListenAddress 0.0.0.0
+HostKey /run/sshd/ssh_host_ed25519_key
+PidFile /run/sshd/sshd.pid
+AuthorizedKeysFile /run/sshd/authorized_keys
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AllowUsers student
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitTunnel no
+X11Forwarding no
+PermitUserEnvironment no
+StrictModes yes
+LogLevel VERBOSE
+PrintMotd no
+Subsystem sftp internal-sftp

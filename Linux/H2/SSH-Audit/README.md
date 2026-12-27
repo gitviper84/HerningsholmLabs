@@ -73,3 +73,7 @@ Kun dette labprojekt stoppes. Originaldata i `cases.json` er uændrede; `changes
 - [OpenSSH release notes, 10.6p2](https://www.openssh.org/releasenotes.html#10.6p2)
 
 Snapshotdatoen er fiktiv og fast, så klassen arbejder med samme materiale; tjek kildernes aktuelle status. Labbet er afgrænset til *vurdering og afhjælpning*, ikke udnyttelse.
+
+## Praktisk udvidelse til H2
+
+[Alpine SSH-lab](alpine/README.md): rigtig, patchet OpenSSH-server og elev-login fra isoleret analyst-container; den historiske SSHole-case vurderes med beviser, ingen aktiv autentifikationsomgaaelse. [To-ugers undervisningsplan](COURSE.md).
