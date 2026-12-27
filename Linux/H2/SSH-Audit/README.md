@@ -54,7 +54,7 @@ Sammenlign før/efter: er banneret ændret? Har evidensen ændret sig? Er CVE-st
 
 ## 4. Aflevering
 
-Brug [rapportskabelonen](report-template.md). Aflever før/efter-scanning, relevant evidens, tre individuelle fund med begrundelse, prioriteret afhjælpningsplan, ændrings- og retestbevis samt en kort ledelsesopsummering. En CVSS-score må ikke forveksles med lokal risiko.
+Brug [rapportskabelonen](report_template.md). Aflever før/efter-scanning, relevant evidens, tre individuelle fund med begrundelse, prioriteret afhjælpningsplan, ændrings- og retestbevis samt en kort ledelsesopsummering. En CVSS-score må ikke forveksles med lokal risiko.
 
 **Vurderingskriterier:** scope og dokumentation (20%), faglig vurdering med leverandørkilder (35%), prioritering og begrundet afhjælpning (25%), retest og formidling (20%). Underviserfacit er ikke i elevrepository.
 

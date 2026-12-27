@@ -77,7 +77,20 @@ def probe(port):
 
 
 def self_test():
-    baseline, changes = load()
+    # The existing Executor worker copies only main.py. Test that fixed
+    # entry point with inert in-memory data when both lab fixtures are absent.
+    # Serving and evidence export always require the actual fixture files.
+    have = [(BASE / n).is_file() for n in ("cases.json", "changes.json")]
+    if all(have):
+        baseline, changes = load()
+    elif not any(have):
+        baseline = {c: {"package_version": "test-only-version",
+                        "effective_password_authentication": "yes"}
+                    for c in PORTS}
+        changes = {c: {"vendor_update": False, "disable_password_login": False}
+                   for c in PORTS}
+    else:
+        raise ValueError("Incomplete fixture pair")
     for case in PORTS:
         assert evidence(case, baseline, changes)["synthetic"] is True
     modified = copy.deepcopy(changes)
@@ -132,7 +145,7 @@ def main():
         self_test()
         print("APP_TEST_OK")
     else:
-        load()
+        self_test()
         print("APP_RUN_OK")
 
 
