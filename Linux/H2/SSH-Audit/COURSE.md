@@ -24,4 +24,4 @@
 
 Vurdering: scope og systemforståelse 15%, reproducerbar kortlægning 20%, begrundet sårbarhedsvalidering/prioritering 25%, afhjælpning og retest 25%, formidling og dokumentation 15%. Bevis er vigtigere end antal fund. Lærerens facit hører ikke hjemme i elevrepository.
 
-Aktuel leverance: de tre historiske SSH-fund og den rigtige Alpine SSH-server med analyst-container. Udvidede web-/data-scenarier er selvstændige moduler under udvikling; anvend kun de udleverede mål, der er færdige og godkendte.
+Aktuel leverance: de tre historiske SSH-fund og den rigtige Alpine SSH-server med analyst-container. Den færdige [web- og databasemodule](services/README.md) indeholder to fysiske labservicer med syntetisk informationsudlevering og for brede læserettigheder samt en afhjulpen referenceprofil. Anvend kun de udleverede labmål.

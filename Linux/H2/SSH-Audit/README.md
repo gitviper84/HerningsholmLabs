@@ -77,3 +77,5 @@ Snapshotdatoen er fiktiv og fast, så klassen arbejder med samme materiale; tjek
 ## Praktisk udvidelse til H2
 
 [Alpine SSH-lab](alpine/README.md): rigtig, patchet OpenSSH-server og elev-login fra isoleret analyst-container; den historiske SSHole-case vurderes med beviser, ingen aktiv autentifikationsomgaaelse. [To-ugers undervisningsplan](COURSE.md).
+
+[Web- og databaselab](services/README.md): rigtig HTTP og PostgreSQL paa internt net, baseline med syntetisk information og for omfattende laeseadgang, referenceprofil til retest.
