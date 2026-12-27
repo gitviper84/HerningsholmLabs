@@ -1,0 +1,14 @@
+{
+  "A": {
+    "vendor_update": false,
+    "disable_password_login": false
+  },
+  "B": {
+    "vendor_update": false,
+    "disable_password_login": false
+  },
+  "C": {
+    "vendor_update": false,
+    "disable_password_login": false
+  }
+}
