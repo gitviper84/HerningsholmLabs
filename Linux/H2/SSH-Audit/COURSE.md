@@ -2,6 +2,14 @@
 
 **Ramme:** To uger, praktisk undervisning i eget isolerede Docker-lab. Kerneproblem: Hvordan afgør vi, om et scannerfund faktisk betyder en risiko, og kan vi dokumentere at risikoen er reduceret? Alle fund baseres på egne labmål. Ingen scanning af skolen eller internettet.
 
+## Start her
+
+1. [Kort indledende SSH-simulering](README.md) (2–3 lektioner): beviser, versioner, CVE-vurdering og simuleret retest.
+2. [Praktisk Alpine/OpenSSH](alpine/README.md): rigtig, patchet SSH-server med almindeligt elevlogin via nøgle og afgrænsede systemobservationer.
+3. [Web og PostgreSQL](services/README.md): faktisk servicekortlægning, syntetiske oplysninger, læserettigheder og før/efter-retest.
+
+Vent med elevudlevering, indtil underviseren har godkendt og frigivet den samlede version. Brug den udleverede Git-reference, så alle grupper arbejder med samme materiale.
+
 ## Uge 1 - Kortlæg, valider og prioriter
 
 | Dag | Arbejdsopgave | Afleveringsbevis |
@@ -17,11 +25,11 @@
 | Dag | Arbejdsopgave | Afleveringsbevis |
 |---|---|---|
 | 6 | Planlæg afhjælpning; udvælg kilde-/konfigurationsændringer og rollback. | Ændringsplan med risiko og testkriterier. |
-| 7 | Sammenlign historiske fund med det patchede SSH-retetsmål; verificer package og adgangspolitik. | Før/efter-matrix, versionsbevis og kontrolleret normal funktion. |
+| 7 | Sammenlign historiske fund med det patchede SSH-retestmål; verificer package og adgangspolitik. | Før/efter-matrix, versionsbevis og kontrolleret normal funktion. |
 | 8 | Undersøg web- og data-servicefund fra øvrige lærerudleverede mål; vurder falske positive og afgrænsning. | Tværgående fundregister; særskilte servicebeviser. |
 | 9 | Afsluttende retest, dokumentér resterende risiko, og lav en kort peer review af en anden gruppes rapport. | Retest med reproducerbare kommandoer og korrekt evidens. |
 | 10 | Præsentér dit beslutningsgrundlag som sikkerhedsansvarlig: hvad retter virksomheden nu, hvad afventer, og hvorfor? | Rapport, executive summary og demonstration af normal funktion. |
 
 Vurdering: scope og systemforståelse 15%, reproducerbar kortlægning 20%, begrundet sårbarhedsvalidering/prioritering 25%, afhjælpning og retest 25%, formidling og dokumentation 15%. Bevis er vigtigere end antal fund. Lærerens facit hører ikke hjemme i elevrepository.
 
-Aktuel leverance: de tre historiske SSH-fund og den rigtige Alpine SSH-server med analyst-container. Den færdige [web- og databasemodule](services/README.md) indeholder to fysiske labservicer med syntetisk informationsudlevering og for brede læserettigheder samt en afhjulpen referenceprofil. Anvend kun de udleverede labmål.
+Aktuel leverance: de tre historiske SSH-fund og den rigtige Alpine SSH-server med analyst-container. Den færdige [web- og databasemodul](services/README.md) indeholder to reelle labservicer med syntetisk informationsudlevering og for brede læserettigheder samt en afhjulpen referenceprofil. Anvend kun de udleverede labmål.

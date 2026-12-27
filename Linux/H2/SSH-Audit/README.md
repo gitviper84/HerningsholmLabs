@@ -1,4 +1,6 @@
-# H2: Sårbarhedsvurdering – SSH og CVE-2026-123158
+# H2: Kort indledende SSH-simulering – CVE-2026-123158
+
+Dette er en introduktionsøvelse på 2–3 lektioner. Start det samlede to-ugers forløb i [undervisningsplanen](COURSE.md), der også omfatter rigtig SSH, web og database.
 
 **Scenarie:** Du er sikkerhedsmedarbejder for en fiktiv virksomhed. En ny SSH-sårbarhed er meldt ud, og tre fjernadministrationssystemer skal vurderes. Virksomheden har brug for en prioriteret beslutning, ikke blot en scanning med røde og grønne markeringer.
 
@@ -76,6 +78,6 @@ Snapshotdatoen er fiktiv og fast, så klassen arbejder med samme materiale; tjek
 
 ## Praktisk udvidelse til H2
 
-[Alpine SSH-lab](alpine/README.md): rigtig, patchet OpenSSH-server og elev-login fra isoleret analyst-container; den historiske SSHole-case vurderes med beviser, ingen aktiv autentifikationsomgaaelse. [To-ugers undervisningsplan](COURSE.md).
+[Alpine SSH-lab](alpine/README.md): rigtig, patchet OpenSSH-server og elev-login fra isoleret analyst-container; den historiske SSHole-case vurderes med beviser, ingen aktiv autentifikationsomgåelse. [To-ugers undervisningsplan](COURSE.md).
 
-[Web- og databaselab](services/README.md): rigtig HTTP og PostgreSQL paa internt net, baseline med syntetisk information og for omfattende laeseadgang, referenceprofil til retest.
+[Web- og databaselab](services/README.md): rigtig HTTP og PostgreSQL på internt net, baseline med syntetisk information og for omfattende læseadgang, referenceprofil til retest.
